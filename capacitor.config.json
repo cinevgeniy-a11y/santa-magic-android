@@ -1,0 +1,13 @@
+{
+  "appId": "ru.santamagic.app",
+  "appName": "Тайный Санта",
+  "webDir": "www",
+  "server": {
+    "url": "https://santa-magic.ru",
+    "cleartext": false,
+    "allowNavigation": ["santa-magic.ru", "*.santa-magic.ru", "t.me", "max.ru"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
