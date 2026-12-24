@@ -45,9 +45,10 @@ jobs:
         run: |
           cp capacitor.config.json capacitor.config.json.bak || true
 
-      - name: Decode Keystore
+      - name: Decode & Verify Keystore
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/release.jks
+          keytool -list -v -keystore android/app/release.jks -storepass "${{ secrets.KEYSTORE_PASSWORD }}"
 
       - name: Build Signed Release APK
         run: |
@@ -64,4 +65,5 @@ jobs:
         with:
           name: santa-magic-release-apk
           path: android/app/build/outputs/apk/release/app-release.apk
+
 
